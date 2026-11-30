@@ -103,7 +103,7 @@ C'est la première mesure de la qualité de l'IA sur de vrais formulaires. Elle 
 
 ### Charger le dataset de l'étude
 
-Pour charger les formulaires de l'étude déjà remplis et validés, il faut la planilha (`.xlsx`) et le dossier des PDF. Le `.xlsx` se lit sans openpyxl, et chaque `load` crée un nouveau dataset.
+Pour charger les formulaires de l'étude déjà remplis et validés, il faut le classeur Excel (`.xlsx`) et le dossier des PDF. Le `.xlsx` se lit sans openpyxl, et chaque `load` crée un nouveau dataset.
 
 ```powershell
 uv run python scripts\seed_study.py convert etude.xlsx -o study.json
