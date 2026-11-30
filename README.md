@@ -20,7 +20,7 @@ Avant, l'application stockait des données mais ne recevait pas encore de vrais 
 ### Sécurité, droits d'accès et premiers traitements automatiques
 
 **Ce qui a été fait**
-L'application est maintenant raccordée à l'authentification de la Banque de France : un agent se connecte avec son compte habituel, et l'application reconnaît son matricule.
+L'application est maintenant raccordée à l'authentification de l'entreprise : un agent se connecte avec son compte habituel, et l'application reconnaît son matricule.
 Chaque utilisateur ne voit plus que les données de son organisation et des projets auxquels il est affecté. Les rôles dans un projet (opérateur, administrateur métier…) sont séparés des rôles sur la plateforme (administrateur technique).
 
 Autres points livrés :
@@ -35,10 +35,10 @@ Sans cette étape, l'application ne pouvait pas être ouverte à de vrais agents
 
 ---
 
-### Le formulaire de surendettement complet
+### Le formulaire métier complet
 
 **Ce qui a été fait**
-La liste complète des champs du formulaire officiel de surendettement (12 pages) a été décrite dans l'application.
+La liste complète des champs du formulaire officiel traité (12 pages) a été décrite dans l'application.
 La lecture par l'IA a été améliorée :
 
 * l'IA reconnaît d'abord de quelle page il s'agit, même si les pages ont été scannées dans le désordre, puis remet le document dans le bon ordre ;
@@ -53,7 +53,7 @@ Autres points livrés :
 * L'application et tous ses traitements automatiques se lancent en une seule commande.
 
 **Pourquoi c'est important**
-C'est cette étape qui adapte l'outil au vrai besoin métier : le formulaire de surendettement tel que les agents le reçoivent, avec des pages parfois mélangées ou mal remplies.
+C'est cette étape qui adapte l'outil au vrai besoin métier : le formulaire tel que les agents le reçoivent, avec des pages parfois mélangées ou mal remplies.
 
 ---
 
@@ -107,6 +107,6 @@ Pour charger les formulaires de l'étude déjà remplis et validés, il faut la 
 
 ```powershell
 uv run python scripts\seed_study.py convert etude.xlsx -o study.json
-uv run python scripts\seed_study.py load study.json --pdf-dir .\pdfs --project-id <id du projet dgser> --dry-run
-uv run python scripts\seed_study.py load study.json --pdf-dir .\pdfs --project-id <id du projet dgser>
+uv run python scripts\seed_study.py load study.json --pdf-dir .\pdfs --project-id <id du projet> --dry-run
+uv run python scripts\seed_study.py load study.json --pdf-dir .\pdfs --project-id <id du projet>
 ```
